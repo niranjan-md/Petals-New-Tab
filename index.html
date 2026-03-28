@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Petals Tab</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Montserrat:wght@300;500;600&family=Indie+Flower&display=swap');
+  </style>
+  <link rel="stylesheet" href="style.css">
+  <script src="lucide.min.js"></script>
+</head>
+<body>
+  <div class="glow glow-top-right"></div>
+  <div class="glow glow-bottom-left"></div>
+
+  <div class="container theme-transition">
+    <header class="animate-element stagger-1">
+      <p id="date-display" class="date-text theme-transition">Monday, January 1</p>
+      <h1 id="clock" class="theme-transition">00:00</h1>
+      <p class="tagline theme-transition" id="greeting">Welcome back, <span class="stylized theme-transition" id="display-name">Explorer</span>.</p>
+    </header>
+
+    <div class="search-wrapper animate-element stagger-2">
+      <form id="search-form" class="theme-transition">
+        <div class="custom-dropdown theme-transition" id="engine-dropdown" title="Click to switch search engine" tabindex="0">
+          <div class="dropdown-trigger theme-transition" id="dropdown-trigger">
+            <span id="dropdown-label">Search</span>
+            <i data-lucide="chevron-down" width="16" height="16"></i>
+          </div>
+          <div class="dropdown-menu theme-transition" id="dropdown-menu"></div>
+        </div>
+
+        <input type="text" id="search-input" class="theme-transition" placeholder="Search the web..." autocomplete="off">
+        <div class="shortcut-hint theme-transition" title="Press '/' to focus search">/</div>
+        <button type="submit" aria-label="Search" title="Search">
+            <i data-lucide="search" width="20" height="20"></i>
+        </button>
+      </form>
+    </div>
+
+    <div class="links-container animate-element stagger-3" id="links-container"></div>
+  </div>
+
+  <button id="settings-btn" class="settings-btn animate-element stagger-4 theme-transition" title="Open Settings">
+    <i data-lucide="sliders-horizontal" stroke-width="2" width="18" height="18"></i>
+    Customize UI
+  </button>
+
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal-content theme-transition">
+      <button id="close-settings" class="close-btn theme-transition" aria-label="Close modal">
+        <i data-lucide="x" stroke-width="2" width="20" height="20"></i>
+      </button>
+      <h2 class="theme-transition">Petals UI Settings</h2>
+
+      <div class="settings-section">
+        <h3>Appearance</h3>
+        <div class="settings-grid">
+          <div class="input-group">
+            <label>Interface Theme</label>
+            <select id="theme-setting" class="styled-input theme-transition">
+              <option value="auto">Auto (System)</option>
+              <option value="dark">Dark Mode</option>
+              <option value="light">Light Mode</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label>Accent Color</label>
+            <div class="color-picker-wrapper theme-transition">
+              <input type="color" id="accent-color-setting" class="color-picker" value="#f5a191">
+              <span id="accent-hex-display">#f5a191</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>General Preferences</h3>
+        <div class="settings-grid">
+          <div class="input-group">
+            <label>Display Name</label>
+            <input type="text" id="username-setting" class="styled-input theme-transition" placeholder="e.g., Explorer">
+          </div>
+          <div class="input-group">
+            <label>Default Search Engine</label>
+            <select id="default-engine-setting" class="styled-input theme-transition"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="section-header">
+          <h3>Custom Search Engines</h3>
+          <button id="open-add-engine-btn" class="action-btn primary theme-transition">
+            <i data-lucide="plus" width="16" height="16"></i> Add Engine
+          </button>
+        </div>
+        <div id="edit-engines-list" class="edit-links-list"></div>
+      </div>
+
+      <div class="settings-section">
+        <div class="section-header">
+          <h3>Dashboard Links</h3>
+          <button id="open-add-link-btn" class="action-btn primary theme-transition">
+            <i data-lucide="plus" width="16" height="16"></i> Add Link
+          </button>
+        </div>
+        <div id="edit-links-list" class="edit-links-list"></div>
+      </div>
+
+      <div class="backup-actions">
+        <button id="export-btn" class="action-btn theme-transition" title="Export Config">
+          <i data-lucide="download" width="16" height="16"></i> Backup Config
+        </button>
+        <button id="import-btn" class="action-btn theme-transition" title="Import Config">
+          <i data-lucide="upload" width="16" height="16"></i> Restore Config
+        </button>
+        <input type="file" id="import-file" accept=".json" style="display: none;">
+      </div>
+
+      <button id="reset-defaults" class="action-btn danger mt-2 theme-transition" title="Reset to default settings">
+        <i data-lucide="alert-triangle" width="16" height="16"></i> Reset to Defaults
+      </button>
+
+      <div class="modal-signature theme-transition">
+        <a href="https://petals.work" target="_blank" title="petals.work">petals.work</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="add-link-modal" class="modal-overlay nested-modal">
+    <div class="modal-content modal-sm theme-transition">
+      <button id="close-add-link" class="close-btn theme-transition" aria-label="Close modal">
+        <i data-lucide="x" stroke-width="2" width="20" height="20"></i>
+      </button>
+      <h2 class="theme-transition">Add New Link</h2>
+      <form id="add-link-form" class="add-link-form-vertical">
+        <div class="input-group">
+          <label>Display Name</label>
+          <input type="text" id="new-link-title" placeholder="e.g., Nextcloud" required class="styled-input theme-transition">
+        </div>
+        <div class="input-group">
+          <label>Website URL</label>
+          <input type="url" id="new-link-url" placeholder="e.g., http://localhost:8080" required class="styled-input theme-transition">
+        </div>
+        <div class="input-group">
+          <label>Icon Style</label>
+          <select id="new-link-type" class="styled-input theme-transition">
+            <option value="lucide">Lucide Icon (Minimal)</option>
+            <option value="favicon">Auto Favicon (Website Logo)</option>
+          </select>
+        </div>
+        <div class="input-group" id="icon-name-group">
+          <label>Lucide Icon Name</label>
+          <input type="text" id="new-link-icon" placeholder="e.g., cloud" required class="styled-input theme-transition">
+          <p class="helper-text">Find icon names at <a href="https://lucide.dev/icons" target="_blank" class="theme-transition">lucide.dev</a></p>
+        </div>
+        <button type="submit" class="action-btn primary mt-2 theme-transition"><i data-lucide="save" width="16" height="16"></i> Save Link</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="add-engine-modal" class="modal-overlay nested-modal">
+    <div class="modal-content modal-sm theme-transition">
+      <button id="close-add-engine" class="close-btn theme-transition" aria-label="Close modal">
+        <i data-lucide="x" stroke-width="2" width="20" height="20"></i>
+      </button>
+      <h2 class="theme-transition">Add Search Engine</h2>
+      <form id="add-engine-form" class="add-link-form-vertical">
+        <div class="input-group">
+          <label>Engine Name</label>
+          <input type="text" id="new-engine-name" placeholder="e.g., Wikipedia" required class="styled-input theme-transition">
+        </div>
+        <div class="input-group">
+          <label>Search URL</label>
+          <input type="text" id="new-engine-url" placeholder="https://en.wikipedia.org/wiki/%s" required class="styled-input theme-transition">
+          <p class="helper-text-left mt-2">Replace query part of the URL with <strong>%s</strong>.</p>
+        </div>
+        <button type="submit" class="action-btn primary mt-2 theme-transition"><i data-lucide="save" width="16" height="16"></i> Save Engine</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
