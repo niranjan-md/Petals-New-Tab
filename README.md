@@ -25,7 +25,7 @@
 
 ### 🦊 Firefox (Recommended)
 The easiest way to install is directly from the Mozilla Add-ons store:
-👉 **[Download for Firefox](https://addons.mozilla.org/en-US/firefox/)** *(Note: Replace with actual AMO link once published)*
+👉 **[Download for Firefox](https://addons.mozilla.org/en-US/firefox/addon/newpetalstab/)**
 
 **To test locally:**
 1. Download or clone this repository.
