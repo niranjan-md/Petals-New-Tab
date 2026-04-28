@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const defaultLinksData = [
-        { title: 'Petals', url: 'https://petals.work', icon: 'flower', type: 'lucide' },
+        { title: 'More Stuff', url: 'https://works.nimd.me', icon: 'flower', type: 'lucide' },
         { title: 'YouTube', url: 'https://youtube.com', icon: 'monitor-play', type: 'lucide' },
         { title: 'GitHub', url: 'https://github.com', icon: 'code', type: 'lucide' },
         { title: 'Gmail', url: 'https://mail.google.com', icon: 'mail', type: 'lucide' }

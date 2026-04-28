@@ -1,4 +1,4 @@
-# 🌸 New Petals Tab
+# 🌸 Petals: New Tab
 
 [![Firefox Add-on](https://img.shields.io/badge/Firefox-FF7139?style=for-the-badge&logo=Firefox-Browser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/newpetalstab/)
 [![Chrome Extension](https://img.shields.io/badge/Chrome-4285F4?style=for-the-badge&logo=Google-Chrome&logoColor=white)](https://start.petals.work)
@@ -6,7 +6,7 @@
 
 **Your dashboard, reimagined.** A shockingly fast, highly customizable, and privacy-first new tab experience for your browser. Built entirely with vanilla web technologies.
 
-🌐 **Website:** [start.petals.work](https://start.petals.work)
+🌐 **Website:** [petals.nimd.me](https://petals.nimd.me)
 
 ---
 

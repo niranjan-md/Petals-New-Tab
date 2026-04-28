@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "New Petals Tab",
-  "version": "1.0.0",
+  "name": "Petals: New Tab",
+  "version": "1.0.1",
   "description": "A beautiful, highly customizable new tab experience.",
   "chrome_url_overrides": {
     "newtab": "index.html"
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "startpage@petals.work",
+      "id": "petals@nimd.me",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
